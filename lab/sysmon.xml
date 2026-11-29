@@ -1,0 +1,15 @@
+<Sysmon schemaversion="4.90">
+  <HashAlgorithms>SHA256</HashAlgorithms>
+  <EventFiltering>
+    <ProcessCreate onmatch="exclude" />
+    <NetworkConnect onmatch="exclude" />
+    <FileCreate onmatch="include">
+      <TargetFilename condition="contains">\AppData\Local\Temp\</TargetFilename>
+    </FileCreate>
+    <RegistryEvent onmatch="include">
+      <TargetObject condition="contains">\Microsoft\Windows\CurrentVersion\Run</TargetObject>
+    </RegistryEvent>
+    <CreateRemoteThread onmatch="include"><TargetImage condition="end with">\explorer.exe</TargetImage></CreateRemoteThread>
+    <ProcessAccess onmatch="include"><TargetImage condition="end with">\explorer.exe</TargetImage></ProcessAccess>
+  </EventFiltering>
+</Sysmon>

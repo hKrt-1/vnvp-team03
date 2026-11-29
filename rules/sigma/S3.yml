@@ -1,0 +1,30 @@
+{
+  "title": "PowerShell Writes an Executable to User Temp",
+  "id": "12ce6c31-bc69-50ff-975b-b61e68f8e1a3",
+  "status": "test",
+  "description": "Flag the file-staging trace that can accompany payload delivery. Check provenance, content and file hash.",
+  "author": "CYB3003-ENG-1 Team 03",
+  "references": [
+    "https://attack.mitre.org/software/S0367/"
+  ],
+  "tags": [
+    "attack.t1105"
+  ],
+  "logsource": {
+    "category": "file_event",
+    "product": "windows"
+  },
+  "detection": {
+    "selection": {
+      "EventID": 11,
+      "Image|endswith": "\\powershell.exe",
+      "TargetFilename|contains": "\\AppData\\Local\\Temp\\",
+      "TargetFilename|endswith": ".exe"
+    },
+    "condition": "selection"
+  },
+  "falsepositives": [
+    "Software deployment and development tools that use temporary executables."
+  ],
+  "level": "low"
+}

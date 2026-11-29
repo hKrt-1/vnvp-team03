@@ -1,0 +1,33 @@
+{
+  "title": "Reg Utility Adds a Run Value",
+  "id": "be14f729-ad8d-5cdd-9dfe-0de7558e47c1",
+  "status": "test",
+  "description": "Detect a reg.exe command registering a startup value. Correlate the write with S1.",
+  "author": "CYB3003-ENG-1 Team 03",
+  "references": [
+    "https://attack.mitre.org/software/S0367/"
+  ],
+  "tags": [
+    "attack.t1547.001"
+  ],
+  "logsource": {
+    "category": "process_creation",
+    "product": "windows"
+  },
+  "detection": {
+    "selection": {
+      "EventID": 1,
+      "Image|endswith": "\\reg.exe",
+      "CommandLine|contains|all": [
+        " add ",
+        "\\Microsoft\\Windows\\CurrentVersion\\Run",
+        " /v "
+      ]
+    },
+    "condition": "selection"
+  },
+  "falsepositives": [
+    "Administrator scripts and software installers."
+  ],
+  "level": "low"
+}

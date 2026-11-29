@@ -1,0 +1,28 @@
+{
+  "title": "Registry Run Value Written",
+  "id": "8c41c14d-0f1b-5295-aacf-fb24ad4c4217",
+  "status": "test",
+  "description": "Find a write to a value directly under a common Run path. Review its writer and target.",
+  "author": "CYB3003-ENG-1 Team 03",
+  "references": [
+    "https://attack.mitre.org/software/S0367/"
+  ],
+  "tags": [
+    "attack.t1547.001"
+  ],
+  "logsource": {
+    "category": "registry_set",
+    "product": "windows"
+  },
+  "detection": {
+    "selection": {
+      "EventID": 13,
+      "TargetObject|contains": "\\Software\\Microsoft\\Windows\\CurrentVersion\\Run\\"
+    },
+    "condition": "selection"
+  },
+  "falsepositives": [
+    "Approved updaters and logon utilities."
+  ],
+  "level": "low"
+}
